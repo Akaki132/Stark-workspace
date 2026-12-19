@@ -1,0 +1,49 @@
+def hex_to_dec(s):
+    char_dict = {0 : 0,  1 : 1,   2 : 2,  3 : 3,  4 : 4,                      
+                       5 : 5,    6 : 6,   7 : 7,  8 : 8,                      
+                       9 : 9,    10 : "A",   11 : "B",
+                      12 : "C", 13 : "D",   14 : "E",   15 : "F"}
+    
+    lenght = len(s)
+    index = -1
+    x = ""
+    
+    while (index * -1) < lenght + 1:
+        x = f"{x}" + f"{s[index]}"     
+        index -= 1
+        
+    value = 0
+    whichth_digit = 0
+    
+    for i in x:
+        current_index = 0
+        while current_index < 10:
+            try:                
+                if char_dict[current_index] == int(i):
+                    value += char_dict[current_index] * (16 ** whichth_digit) 
+            except ValueError:
+                break
+            current_index +=  1
+        
+        try:
+            i = i.upper()
+            if char_dict[10] == i:
+                value += 10 * (16 ** whichth_digit)
+
+            elif char_dict[11] == i:
+                value += 11 * (16 ** whichth_digit)
+
+            elif char_dict[12] == i:
+                value += 12 * (16 ** whichth_digit)
+
+            elif char_dict[13] == i:
+                value += 13 * (16 ** whichth_digit)
+            
+            elif char_dict[14] == i:
+                value += 14 * (16 ** whichth_digit)
+            elif char_dict[15] == i:
+                value += 15 * (16 ** whichth_digit)
+        except:
+                pass
+        whichth_digit += 1
+    return value
